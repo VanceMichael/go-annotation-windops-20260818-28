@@ -9,7 +9,7 @@ func EvaluateRecoveredMetadataIsInitialized(ctx Context) (Result, error) {
 	if err := requireTenant(ctx, "policy.recovery_metadata"); err != nil {
 		return Result{}, err
 	}
-	metadata := recoveryMetadataDefaults(map[string]string{"source": ctx.Metadata["source"], "schema": ctx.Metadata["schema"]})
+	metadata := recoveryMetadataDefaults(ctx.Metadata)
 	if metadata["source"] == "" || metadata["schema"] == "" || metadata["priority"] == "" {
 		return deny("recovery_metadata", "recovered record metadata is incomplete"), nil
 	}
